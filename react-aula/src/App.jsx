@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route, } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import AuthProvider from './context/AuthContext';
 import Menu from './components/Menu';
 import RotaProtegida from './components/RotaProtegida';
@@ -24,6 +24,8 @@ function App() {
             } />
 
             <Route path="/login" element={<Login />} />
+            <Route path="/" element={<Navigate to="/produtos" replace />} />
+            <Route path="*" element={<Navigate to="/produtos" replace />} />
 
           </Routes>
         </BrowserRouter>

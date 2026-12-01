@@ -13,22 +13,19 @@ export default function Login() {
         event.preventDefault();
 
         const dados = new FormData(event.currentTarget);
-
-        setUsuario({
+        const novoUsuario = {
             nome: dados.get("nome").trim(),
             email: dados.get("email").trim(),
-        });
+        };
 
-        localStorage.setItem(
-            "usuario",
-            JSON.stringify(usuario)
-        );
-        
-        navigate("/pessoas");
+        setUsuario(novoUsuario);
+        localStorage.setItem("usuario", JSON.stringify(novoUsuario));
+        navigate("/produtos");
     }
 
     function logout() {
         setUsuario(null);
+        localStorage.removeItem("usuario");
     }
 
     if (usuario) {
