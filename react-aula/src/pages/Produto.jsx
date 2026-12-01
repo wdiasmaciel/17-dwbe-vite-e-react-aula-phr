@@ -16,7 +16,7 @@ export default function Produto() {
             setCarregando(true);
 
             const resposta = await fetch("https://fakestoreapi.com/products/1", {
-                "headers": {
+                headers: {
                     "Content-Type": "application/json",
 
                     "Authorization":
