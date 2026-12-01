@@ -13,16 +13,21 @@ export default function Login() {
         event.preventDefault();
 
         const dados = new FormData(event.currentTarget);
-        
+
         setUsuario({
             nome: dados.get("nome").trim(),
             email: dados.get("email").trim(),
         });
 
+        localStorage.setItem(
+            "usuario",
+            JSON.stringify(usuario)
+        );
+        
         navigate("/pessoas");
     }
 
-    function sair() {
+    function logout() {
         setUsuario(null);
     }
 
@@ -31,7 +36,7 @@ export default function Login() {
             <main>
                 <h1>Você está conectado</h1>
                 <p>{usuario.nome} ({usuario.email})</p>
-                <button className="formulario-botao" type="button" onClick={sair}>
+                <button className="formulario-botao" type="button" onClick={logout}>
                     Sair
                 </button>
             </main>
