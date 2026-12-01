@@ -9,10 +9,20 @@ export default function Produto() {
     const [erro, setErro] = useState("");
 
     async function buscarProduto() {
+
+        const token = '123456789';
+        
         try {
             setCarregando(true);
 
-            const resposta = await fetch("https://fakestoreapi.com/products/1");
+            const resposta = await fetch("https://fakestoreapi.com/products/1", {
+                "headers": {
+                    "Content-Type": "application/json",
+
+                    "Authorization":
+                        `Bearer ${token}`
+                }
+            });
 
             if (!resposta.ok) {
                 throw new Error("Não foi possível carregar o produto.");
@@ -23,7 +33,7 @@ export default function Produto() {
             setProduto(dados);
 
         } catch (e) {
-            setErro(`Erro ao carregar produto: {e}`);
+            setErro(`Erro ao carregar produto: ${e.message}`);
         } finally {
             setCarregando(false);
         }
