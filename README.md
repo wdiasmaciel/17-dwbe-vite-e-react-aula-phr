@@ -106,3 +106,11 @@ git add . && git commit -m "Exemplo" && git push
 
 # Exercícios 
 
+1. Explique o conceito de autenticação.
+2. Diferencie autenticação de autorização.
+3. Crie uma tela de login.
+4. Crie um `AuthContext`.
+5. Implemente logout.
+6. Crie uma rota protegida.
+7. Pesquise o funcionamento do JWT.
+8. Como desafio, envie o token no cabeçalho `Authorization` de uma requisição para a API.
