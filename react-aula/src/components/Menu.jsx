@@ -6,20 +6,8 @@ export default function menu() {
 
         <nav>
 
-            <Link className='botao' to="/">
-                Início
-            </Link>
-
             <Link className='botao' to="/produtos">
                 Produtos
-            </Link>
-
-            <Link className='botao' to="/produtos/novo">
-                Novo Produto
-            </Link>
-
-            <Link className='botao' to="/pessoas">
-                Pessoas
             </Link>
 
             <Link className='botao' to="/login">

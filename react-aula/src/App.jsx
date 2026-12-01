@@ -12,16 +12,14 @@ function App() {
       <h1>Prática 17</h1>
 
       <AuthProvider>
-        <ProdutoProvider>
-          <BrowserRouter>
-            <Menu />
+        <BrowserRouter>
+          <Menu />
 
-            <Routes>
-              <Route path="/produtos" element={<Produto />} />
-              <Route path="/login" element={<Login />} />
-            </Routes>
-          </BrowserRouter>
-        </ProdutoProvider>
+          <Routes>
+            <Route path="/produtos" element={<Produto />} />
+            <Route path="/login" element={<Login />} />
+          </Routes>
+        </BrowserRouter>
       </AuthProvider>
     </>
   )
