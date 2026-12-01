@@ -8,36 +8,29 @@ export default function Produto() {
     const [carregando, setCarregando] = useState(true);
     const [erro, setErro] = useState("");
 
-    useEffect(() => {
-        const controle = new AbortController();
+    async function buscarProduto() {
+        try {
+            setCarregando(true);
 
-        async function buscarProduto() {
-            try {
-                const resposta = await fetch(
-                    "https://fakestoreapi.com/products/1",
-                    { signal: controle.signal }
-                );
+            const resposta = await fetch("https://fakestoreapi.com/products/1");
 
-                if (!resposta.ok) {
-                    throw new Error("Não foi possível carregar o produto.");
-                }
-
-                const dados = await resposta.json();
-                setProduto(dados);
-            } catch (erroCapturado) {
-                if (erroCapturado.name !== "AbortError") {
-                    setErro(erroCapturado.message);
-                }
-            } finally {
-                if (!controle.signal.aborted) {
-                    setCarregando(false);
-                }
+            if (!resposta.ok) {
+                throw new Error("Não foi possível carregar o produto.");
             }
+
+            const dados = await resposta.json();
+
+            setProduto(dados);
+
+        } catch (e) {
+            setErro(`Erro ao carregar produto: {e}`);
+        } finally {
+            setCarregando(false);
         }
+    }
 
+    useEffect(() => {
         buscarProduto();
-
-        return () => controle.abort();
     }, []);
 
     return (
@@ -46,6 +39,7 @@ export default function Produto() {
             <p>Usuário: {usuario.nome} ({usuario.email})</p>
 
             {carregando && <p>Carregando produto...</p>}
+
             {erro && <p>{erro}</p>}
 
             {produto && (

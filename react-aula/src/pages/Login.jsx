@@ -19,7 +19,9 @@ export default function Login() {
         };
 
         setUsuario(novoUsuario);
+
         localStorage.setItem("usuario", JSON.stringify(novoUsuario));
+        
         navigate("/produtos");
     }
 
