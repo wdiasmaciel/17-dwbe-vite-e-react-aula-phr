@@ -1,10 +1,11 @@
 import { BrowserRouter, Routes, Route, } from 'react-router-dom';
 import AuthProvider from './context/AuthContext';
 import Menu from './components/Menu';
+import RotaProtegida from './components/RotaProtegida';
 import Login from './pages/Login';
+import Produto from './pages/Produto';
 
 function App() {
-
 
   return (
     <>
@@ -18,7 +19,7 @@ function App() {
 
             <Route path="/produtos" element={
               <RotaProtegida>
-                <Produtos />
+                <Produto />
               </RotaProtegida>
             } />
 
